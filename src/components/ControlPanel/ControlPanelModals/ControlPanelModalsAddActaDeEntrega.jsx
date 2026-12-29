@@ -49,6 +49,19 @@ function ControlPanelModalsAddActaDeEntrega({ onClose }) {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isModalOpenAddCliente, setIsModalOpenAddCliente] = useState(false);
 
+    // Detectar móvil/tablet para mostrar tabs nativas entre Formulario y Vista Previa
+    const [isCompactModal, setIsCompactModal] = useState(() =>
+        typeof window !== 'undefined' ? window.innerWidth <= 992 : false
+    );
+    const [activeMobileTab, setActiveMobileTab] = useState('form');
+
+    useEffect(() => {
+        const handleResize = () => setIsCompactModal(window.innerWidth <= 992);
+        handleResize();
+        window.addEventListener('resize', handleResize);
+        return () => window.removeEventListener('resize', handleResize);
+    }, []);
+
     // Obtener la lista de clientes al montar el modal
     useEffect(() => {
         const fetchClients = async () => {
@@ -219,8 +232,34 @@ function ControlPanelModalsAddActaDeEntrega({ onClose }) {
                     </button>
                 </div>
 
-                {/* /////////////////////   Layout principal a dos columnas: Formulario a la izquierda y Vista Previa a la derecha */}
-                <div style={{
+                {/* Selector de pestaña tipo app nativa en pantallas <= 992px */}
+                <div className={uiStyles.modalMobileTabs}>
+                    <button
+                        type="button"
+                        onClick={() => setActiveMobileTab('form')}
+                        className={`${uiStyles.modalMobileTabBtn} ${activeMobileTab === 'form' ? uiStyles.modalMobileTabBtnActive : ''}`}
+                    >
+                        <span className="material-symbols-outlined" style={{ fontSize: '18px' }}>edit_note</span>
+                        Formulario
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => setActiveMobileTab('preview')}
+                        className={`${uiStyles.modalMobileTabBtn} ${activeMobileTab === 'preview' ? uiStyles.modalMobileTabBtnActive : ''}`}
+                    >
+                        <span className="material-symbols-outlined" style={{ fontSize: '18px' }}>visibility</span>
+                        Vista Previa
+                    </button>
+                </div>
+
+                {/* Layout principal: dos columnas en desktop, pestaña única fluida en móvil */}
+                <div style={isCompactModal ? {
+                    display: 'flex',
+                    flexDirection: 'column',
+                    flex: 1,
+                    minHeight: 0,
+                    overflow: 'hidden'
+                } : {
                     display: 'grid',
                     gridTemplateColumns: 'minmax(420px, 1fr) minmax(460px, 1.15fr)',
                     gap: '24px',
@@ -228,16 +267,18 @@ function ControlPanelModalsAddActaDeEntrega({ onClose }) {
                     minHeight: '520px'
                 }}>
                     {/* Columna Izquierda: Formulario con scroll vertical */}
+                    {(!isCompactModal || activeMobileTab === 'form') && (
                     <div style={{
                         overflowY: 'auto',
-                        paddingRight: '12px',
+                        paddingRight: isCompactModal ? '4px' : '12px',
                         display: 'flex',
                         flexDirection: 'column',
-                        gap: '16px'
+                        gap: '16px',
+                        flex: isCompactModal ? 1 : undefined
                     }}>
                         {/* Datos generales del Acta */}
-                        <div className={uiStyles.modalBody} style={{ marginBottom: 0 }} >
-                            <div className={uiStyles.modalBodyInput} style={{ flex: '3', }}>
+                        <div className={uiStyles.modalBody} style={{ marginBottom: 0 }}>
+                            <div className={uiStyles.modalBodyInput} style={{ flex: isCompactModal ? 'none' : '3' }}>
                                 <label htmlFor="fecha_entrega">Fecha de Entrega</label>
                                 <input
                                     type="date"
@@ -248,56 +289,51 @@ function ControlPanelModalsAddActaDeEntrega({ onClose }) {
                                 />
                             </div>
 
-                            <div className={uiStyles.modalBodyInput} style={{ flex: '3' }}>
-                                <label htmlFor="id_cliente">Cliente*</label>
-                                <div className={uiStyles.modalSelectContainer}>
-                                    <span className="material-symbols-outlined" style={{ color: "#94A3B8", fontSize: "15px" }}>filter_alt</span>
-                                    <select
-                                        id="id_cliente"
-                                        name="id_cliente"
-                                        value={formData.id_cliente}
-                                        onChange={handleChange}
-                                        style={{ color: formData.id_cliente ? "#0F172A" : "#94A3B8" }}
-                                    >
-                                        <option value="">Selecciona un cliente</option>
-                                        {clients.map((client) => (
-                                            <option key={client.id} value={client.id}>
-                                                {client.nombre_cliente}
-                                            </option>
-                                        ))}
-                                    </select>
-                                    <span className="material-symbols-outlined" style={{ color: "#94A3B8", fontSize: "15px" }}>keyboard_arrow_right</span>
+                            <div style={{ display: 'flex', gap: '10px', alignItems: 'flex-end', flex: isCompactModal ? 'none' : '4', width: isCompactModal ? '100%' : undefined }}>
+                                <div className={uiStyles.modalBodyInput} style={{ flex: 1 }}>
+                                    <label htmlFor="id_cliente">Cliente*</label>
+                                    <div className={uiStyles.modalSelectContainer}>
+                                        <span className="material-symbols-outlined" style={{ color: "#94A3B8", fontSize: "15px" }}>filter_alt</span>
+                                        <select
+                                            id="id_cliente"
+                                            name="id_cliente"
+                                            value={formData.id_cliente}
+                                            onChange={handleChange}
+                                            style={{ color: formData.id_cliente ? "#0F172A" : "#94A3B8" }}
+                                        >
+                                            <option value="">Selecciona un cliente</option>
+                                            {clients.map((client) => (
+                                                <option key={client.id} value={client.id}>
+                                                    {client.nombre_cliente}
+                                                </option>
+                                            ))}
+                                        </select>
+                                        <span className="material-symbols-outlined" style={{ color: "#94A3B8", fontSize: "15px" }}>keyboard_arrow_right</span>
+                                    </div>
                                 </div>
-                            </div>
 
-                            {/* Botón rápido para abrir el modal de Nuevo Cliente */}
-                            <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', height: '98%' }}>
+                                {/* Botón rápido para abrir el modal de Nuevo Cliente */}
                                 <button
                                     type="button"
-                                    className={uiStyles.modalSelectContainer}
-                                    // className={uiStyles.buttonGreen}
                                     onClick={() => setIsModalOpenAddCliente(true)}
                                     title="Crear nuevo cliente"
                                     style={{
                                         height: '48px',
                                         width: '48px',
+                                        flexShrink: 0,
                                         display: 'flex',
                                         alignItems: 'center',
                                         justifyContent: 'center',
-                                        borderRadius: '8px',
+                                        borderRadius: '6px',
                                         padding: 0,
                                         cursor: 'pointer',
                                         background: '#FFFFFF',
                                         border: '1px solid #CBD5E1',
-                                        borderRadius: '6px',
-                                        fontSize: '13px',
-                                        fontWeight: '600',
                                         color: '#334155',
-                                        cursor: 'pointer',
                                         transition: 'all 0.15s ease'
                                     }}
                                 >
-                                    <span className="material-symbols-outlined" style={{ color: '#94A3B8', fontSize: '22px' }}>
+                                    <span className="material-symbols-outlined" style={{ color: '#64748B', fontSize: '22px' }}>
                                         person_add
                                     </span>
                                 </button>
@@ -486,10 +522,11 @@ function ControlPanelModalsAddActaDeEntrega({ onClose }) {
                             </button>
                         </div>
                     </div>
+                    )}
 
-                    {/* //////////// Columna Derecha: Vista previa en vivo del acta de entrega con botones de imprimir y descargar PDF */}
-
-                    <div style={{ height: '100%', minHeight: 0 }}>
+                    {/* Columna Derecha: Vista previa en vivo del acta de entrega con botones de imprimir y descargar PDF */}
+                    {(!isCompactModal || activeMobileTab === 'preview') && (
+                    <div style={{ height: '100%', minHeight: 0, flex: isCompactModal ? 1 : undefined }}>
                         <PreviewActaDeEntrega
                             formData={formData}
                             clientName={selectedClientName}
@@ -497,6 +534,7 @@ function ControlPanelModalsAddActaDeEntrega({ onClose }) {
                             showProductionOrder={showProductionOrder}
                         />
                     </div>
+                    )}
                 </div>
 
                 <div className={uiStyles.modalFooter} style={{ marginTop: '16px', paddingTop: '16px' }}>

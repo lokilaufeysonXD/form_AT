@@ -271,8 +271,122 @@ function ControlPanelContent() {
 
                 {!isLoading && !error && (
                     <>
-                        {/* Contenedor con scroll horizontal para responsividad en móviles */}
-                        <div className={tableStyles.tableScrollContainer}>
+                        {windowWidth <= 768 ? (
+                            /* Vista móvil nativa tipo tarjetas */
+                            <div className={tableStyles.mobileCardList}>
+                                {sortedData.map((row) => {
+                                    const dateStatus = getDateStatus(row.deliveryDate);
+                                    const grouped = groupMaterialsByDescription(row.materials);
+                                    const isExpanded = expandedRows.has(row.id);
+                                    const firstGroup = grouped[0] || null;
+                                    const extraCount = grouped.length > 1 ? grouped.length - 1 : 0;
+                                    const hasExpandableContent =
+                                        grouped.length > 1 ||
+                                        grouped.some((g) => g.serials.length > 0 || g.count > 1);
+
+                                    return (
+                                        <div
+                                            key={row.id}
+                                            className={tableStyles.mobileCard}
+                                            style={{ cursor: hasExpandableContent ? 'pointer' : 'default' }}
+                                            onClick={() => hasExpandableContent && toggleRowExpand(row.id)}
+                                        >
+                                            <div className={tableStyles.mobileCardTop}>
+                                                <div className={tableStyles.mobileCardMeta}>
+                                                    <span className={tableStyles.idBadge}>{row.id}</span>
+                                                    <span className={DATE_BADGE_CLASS[dateStatus]}>
+                                                        <span className="material-symbols-outlined">calendar_today</span>
+                                                        {formatDate(row.deliveryDate)}
+                                                    </span>
+                                                </div>
+
+                                                <div
+                                                    className={tableStyles.mobileCardActions}
+                                                    onClick={(e) => e.stopPropagation()}
+                                                >
+                                                    <button onClick={() => handleEditClick(row)} className={tableStyles.editButton} title="Editar">
+                                                        <span className="material-symbols-outlined">edit</span>
+                                                    </button>
+                                                    <button onClick={() => handleDeleteClick(row.id)} className={tableStyles.deleteButton} title="Eliminar">
+                                                        <span className="material-symbols-outlined">delete</span>
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                            <div className={tableStyles.mobileCardClient}>
+                                                <span className={tableStyles.clientAvatar}>
+                                                    {row.clientName ? row.clientName.charAt(0) : "?"}
+                                                </span>
+                                                <span className={tableStyles.clientName}>
+                                                    {row.clientName || "Sin nombre"}
+                                                </span>
+                                            </div>
+
+                                            <div className={tableStyles.mobileCardDesc}>
+                                                {firstGroup ? (
+                                                    <div className={tableStyles.mobileCardDescMain}>
+                                                        <span className={tableStyles.mobileCardDescText}>
+                                                            {firstGroup.description}
+                                                        </span>
+                                                        {firstGroup.count > 1 && (
+                                                            <span className={tableStyles.badgeUnits}>× {firstGroup.count} uds</span>
+                                                        )}
+                                                        {extraCount > 0 && (
+                                                            <span className={tableStyles.badgeMore}>+{extraCount} más</span>
+                                                        )}
+                                                    </div>
+                                                ) : (
+                                                    <span className={tableStyles.materialChip}>Sin descripción</span>
+                                                )}
+
+                                                {hasExpandableContent && (
+                                                    <span
+                                                        className={`material-symbols-outlined ${tableStyles.chevron} ${isExpanded ? tableStyles.chevronExpanded : ''}`}
+                                                    >
+                                                        expand_more
+                                                    </span>
+                                                )}
+                                            </div>
+
+                                            {isExpanded && hasExpandableContent && (
+                                                <div
+                                                    className={tableStyles.detailBox}
+                                                    onClick={(e) => e.stopPropagation()}
+                                                >
+                                                    {grouped.map((group, gIdx) => (
+                                                        <div key={gIdx} className={tableStyles.detailGroup}>
+                                                            <div className={tableStyles.detailGroupHeader}>
+                                                                <span className={tableStyles.detailTitle}>{group.description}</span>
+                                                                <span className={tableStyles.badgeUnits}>
+                                                                    {group.count === 1 ? '1 ud' : `× ${group.count} uds`}
+                                                                </span>
+                                                            </div>
+                                                            {group.serials.length > 0 && (
+                                                                <div className={tableStyles.detailSerials}>
+                                                                    {group.serials.map((serial, sIdx) => (
+                                                                        <span key={sIdx} className={tableStyles.serialChip}>
+                                                                            # {serial}
+                                                                        </span>
+                                                                    ))}
+                                                                </div>
+                                                            )}
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                            )}
+                                        </div>
+                                    );
+                                })}
+
+                                {sortedData.length === 0 && (
+                                    <div style={{ textAlign: "center", padding: "30px", color: "#64748B" }}>
+                                        No se encontraron registros de actas de entrega.
+                                    </div>
+                                )}
+                            </div>
+                        ) : (
+                            /* Vista de tabla para tablets/desktop */
+                            <div className={tableStyles.tableScrollContainer}>
                             <table className={tableStyles.table}>
                                 <thead>
                                     <tr>
@@ -439,9 +553,10 @@ function ControlPanelContent() {
                                 </tbody>
                             </table>
                         </div>
+                        )}
                         {/* Pie de tabla con paginación */}
-                        <div className={tableStyles.tableFooter} style={{ justifyContent: windowWidth >= 1453 ? 'flex-end' : 'space-between' }}>
-                            {windowWidth < 1453 && (
+                        <div className={tableStyles.tableFooter} style={{ justifyContent: windowWidth >= 1453 || windowWidth <= 768 ? 'flex-end' : 'space-between' }}>
+                            {windowWidth < 1453 && windowWidth > 768 && (
                                 <p className={tableStyles.scrollHint}>
                                     Desliza horizontalmente para ver más columnas →
                                 </p>

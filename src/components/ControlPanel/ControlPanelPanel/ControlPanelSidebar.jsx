@@ -1,50 +1,73 @@
 import styles from "@/styles/ControlPanel.module.css";
 import skeletonStyles from "@/styles/Skeleton.module.css";
 
-function ControlPanelSidebar({ onNavigate, activeView, isLoading }) {
-    return (
-        <aside className={styles.sidebar}>
-            <div className={styles.ContainerLogo}>
-                {isLoading ? (
-                    <>
-                        <div className={`${skeletonStyles.skeleton} ${skeletonStyles.skeletonLogoIcon}`}></div>
-                        <div className={`${skeletonStyles.skeleton} ${skeletonStyles.skeletonLogoText}`} style={{ margin: "auto" }}></div>
-                    </>
-                ) : (
-                    <>
-                        <span className={`material-symbols-outlined ${styles.SpanLogo}`}> package_2 </span>
-                        <h1 className={styles.H1LogoControlPanel}>Control Panel</h1>
-                    </>
-                )}
-            </div>
-            <div className={styles.ContainerButtonsNavigation}>
-                {isLoading ? (
-                    <>
-                        {[1, 2, 3, 4, 5, 6].map((i) => (
-                            <div key={i} className={`${skeletonStyles.skeleton} ${skeletonStyles.skeletonSidebarItem}`}></div>
-                        ))}
-                    </>
-                ) : (
-                    <>
-                        {/* Panel general */}
-                        <div
-                            className={`${styles.buttonControlPanelNavigation} ${activeView === "panel" ? styles.active : ""}`}
-                            onClick={() => onNavigate("panel")}
-                            style={{ cursor: "pointer" }}
-                        >
-                            <span className="material-symbols-outlined">dashboard</span>
-                            <p style={{ fontSize: "20px" }}>Panel</p>
-                        </div>
+function ControlPanelSidebar({ onNavigate, activeView, isLoading, isMobileOpen = false, onCloseMobile }) {
+    const handleNav = (view) => {
+        onNavigate(view);
+        if (onCloseMobile) onCloseMobile();
+    };
 
-                        {/* Actas de entrega */}
-                        <div
-                            className={`${styles.buttonControlPanelNavigation} ${activeView === "actas de entrega" ? styles.active : ""}`}
-                            onClick={() => onNavigate("actas de entrega")}
-                            style={{ cursor: "pointer" }}
-                        >
-                            <span className="material-symbols-outlined">developer_guide</span>
-                            <p style={{ fontSize: "20px" }}>Act de entrega</p>
-                        </div>
+    return (
+        <>
+            {isMobileOpen && (
+                <div
+                    className={styles.sidebarBackdrop}
+                    onClick={onCloseMobile}
+                    aria-hidden="true"
+                />
+            )}
+            <aside className={`${styles.sidebar} ${isMobileOpen ? styles.sidebarOpen : ""}`}>
+                <div className={styles.ContainerLogo}>
+                    {isLoading ? (
+                        <>
+                            <div className={`${skeletonStyles.skeleton} ${skeletonStyles.skeletonLogoIcon}`}></div>
+                            <div className={`${skeletonStyles.skeleton} ${skeletonStyles.skeletonLogoText}`} style={{ margin: "auto" }}></div>
+                        </>
+                    ) : (
+                        <>
+                            <span className={`material-symbols-outlined ${styles.SpanLogo}`}> package_2 </span>
+                            <h1 className={styles.H1LogoControlPanel}>Control Panel</h1>
+                            {onCloseMobile && (
+                                <button
+                                    type="button"
+                                    className={styles.mobileCloseBtn}
+                                    onClick={onCloseMobile}
+                                    aria-label="Cerrar menú"
+                                >
+                                    <span className="material-symbols-outlined">close</span>
+                                </button>
+                            )}
+                        </>
+                    )}
+                </div>
+                <div className={styles.ContainerButtonsNavigation}>
+                    {isLoading ? (
+                        <>
+                            {[1, 2, 3, 4, 5, 6].map((i) => (
+                                <div key={i} className={`${skeletonStyles.skeleton} ${skeletonStyles.skeletonSidebarItem}`}></div>
+                            ))}
+                        </>
+                    ) : (
+                        <>
+                            {/* Panel general */}
+                            <div
+                                className={`${styles.buttonControlPanelNavigation} ${activeView === "panel" ? styles.active : ""}`}
+                                onClick={() => handleNav("panel")}
+                                style={{ cursor: "pointer" }}
+                            >
+                                <span className="material-symbols-outlined">dashboard</span>
+                                <p style={{ fontSize: "20px" }}>Panel</p>
+                            </div>
+
+                            {/* Actas de entrega */}
+                            <div
+                                className={`${styles.buttonControlPanelNavigation} ${activeView === "actas de entrega" ? styles.active : ""}`}
+                                onClick={() => handleNav("actas de entrega")}
+                                style={{ cursor: "pointer" }}
+                            >
+                                <span className="material-symbols-outlined">developer_guide</span>
+                                <p style={{ fontSize: "20px" }}>Act de entrega</p>
+                            </div>
 
                         {/* Produccion */}
                         <div
@@ -105,10 +128,11 @@ function ControlPanelSidebar({ onNavigate, activeView, isLoading }) {
                             <span className="material-symbols-outlined">folder_open</span>
                             <p style={{ fontSize: "20px" }}>Documentos</p>
                         </div>
-                    </>
-                )}
-            </div>
-        </aside>
+                        </>
+                    )}
+                </div>
+            </aside>
+        </>
     );
 }
 
