@@ -15,6 +15,7 @@ export default function ControlPanel() {
 
     const [activeView, setActiveView] = useState("panel");
     const [isLoading, setIsLoading] = useState(true);
+    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
     // Efecto para leer al montar el componente (corrige hidratación en SSR)
     useEffect(() => {
@@ -39,7 +40,29 @@ export default function ControlPanel() {
 
     return (
         <div className={styles.layout}>
-            <ControlPanelSidebar onNavigate={setActiveView} activeView={activeView} isLoading={isLoading} />
+            {/* Barra superior nativa para móviles y tablets */}
+            <header className={styles.mobileTopBar}>
+                <button
+                    type="button"
+                    className={styles.mobileMenuBtn}
+                    onClick={() => setIsMobileMenuOpen(true)}
+                    aria-label="Abrir menú de navegación"
+                >
+                    <span className="material-symbols-outlined">menu</span>
+                </button>
+                <div className={styles.mobileTopBarBrand}>
+                    <span className={`material-symbols-outlined ${styles.mobileTopBarIcon}`}>package_2</span>
+                    <span className={styles.mobileTopBarTitle}>Control Panel</span>
+                </div>
+            </header>
+
+            <ControlPanelSidebar
+                onNavigate={setActiveView}
+                activeView={activeView}
+                isLoading={isLoading}
+                isMobileOpen={isMobileMenuOpen}
+                onCloseMobile={() => setIsMobileMenuOpen(false)}
+            />
             <main className={styles.main}>
                 {isLoading ? (
                     <SkeletonLayout />

@@ -562,6 +562,103 @@
 }
 
 /* ==========================================
+   Vista de Tarjetas Nativas para Móvil
+   ========================================== */
+
+.mobileCardList {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.mobileCard {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mobileCard:active {
+    background-color: #F8FAFC;
+}
+
+.mobileCardTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.mobileCardMeta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.mobileCardActions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.mobileCardActions .editButton,
+.mobileCardActions .deleteButton {
+    width: 36px;
+    height: 36px;
+}
+
+.mobileCardClient {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #F1F5F9;
+}
+
+.mobileCardDesc {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.mobileCardDescMain {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 0;
+    flex: 1;
+}
+
+.mobileCardDescText {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #334155;
+    line-height: 1.4;
+    word-break: break-word;
+}
+
+@media (max-width: 768px) {
+    .tableHeader {
+        margin-bottom: 14px;
+    }
+
+    .tableFooter {
+        justify-content: center !important;
+        margin-top: 14px;
+    }
+}
+
+
+/* ==========================================
    Estilos de Fila Compacta y Detalle Expandido
    ========================================== */
 
@@ -682,3 +779,100 @@
     border-radius: 6px;
     border: 1px solid #DDD6FE;
 }
+
+/* ==========================================
+   Vista de Tarjetas Nativas para Móvil
+   ========================================== */
+
+.mobileCardList {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.mobileCard {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mobileCard:active {
+    background-color: #F8FAFC;
+}
+
+.mobileCardTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.mobileCardMeta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.mobileCardActions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.mobileCardActions .editButton,
+.mobileCardActions .deleteButton {
+    width: 36px;
+    height: 36px;
+}
+
+.mobileCardClient {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #F1F5F9;
+}
+
+.mobileCardDesc {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.mobileCardDescMain {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 0;
+    flex: 1;
+}
+
+.mobileCardDescText {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #334155;
+    line-height: 1.4;
+    word-break: break-word;
+}
+
+@media (max-width: 768px) {
+    .tableHeader {
+        margin-bottom: 14px;
+    }
+
+    .tableFooter {
+        justify-content: center !important;
+        margin-top: 14px;
+    }
+}
+

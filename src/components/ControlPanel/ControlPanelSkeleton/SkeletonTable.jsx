@@ -11,8 +11,8 @@ const shimmer = {
 function SkeletonTable() {
     return (
         <>
-            {/* Skeleton de carga — imita la estructura de la tabla */}
-            <div style={{ padding: '0 4px' }}>
+            {/* Skeleton de carga — imita la tabla en desktop y tarjetas en móvil */}
+            <div className="skeleton-desktop-wrapper" style={{ padding: '0 4px', overflow: 'hidden' }}>
                 {/* Fila de encabezados */}
                 <div style={{ display: 'flex', gap: '12px', marginBottom: '8px', padding: '14px 16px', background: '#F8FAFC', borderRadius: '10px 10px 0 0', borderBottom: '2px solid #E2E8F0' }}>
                     {[70, 180, 240, 'auto', 120].map((w, i) => (
@@ -52,13 +52,58 @@ function SkeletonTable() {
                         </div>
                     </div>
                 ))}
-                <style>{`
-                            @keyframes skeletonShimmer {
-                                0%   { background-position: 200% 0; }
-                                100% { background-position: -200% 0; }
-                            }
-                        `}</style>
             </div>
+
+            {/* Skeleton móvil de tarjetas */}
+            <div className="skeleton-mobile-wrapper">
+                {Array.from({ length: 4 }).map((_, idx) => (
+                    <div key={idx} style={{
+                        background: '#FFFFFF',
+                        border: '1px solid #E2E8F0',
+                        borderRadius: '12px',
+                        padding: '14px',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '12px'
+                    }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                            <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                                <div style={{ width: '32px', height: '32px', borderRadius: '8px', ...shimmer }} />
+                                <div style={{ width: '110px', height: '24px', borderRadius: '6px', ...shimmer }} />
+                            </div>
+                            <div style={{ display: 'flex', gap: '8px' }}>
+                                <div style={{ width: '36px', height: '36px', borderRadius: '8px', ...shimmer }} />
+                                <div style={{ width: '36px', height: '36px', borderRadius: '8px', ...shimmer }} />
+                            </div>
+                        </div>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                            <div style={{ width: '34px', height: '34px', borderRadius: '10px', ...shimmer }} />
+                            <div style={{ height: '16px', width: '55%', borderRadius: '6px', ...shimmer }} />
+                        </div>
+                        <div style={{ height: '18px', width: '85%', borderRadius: '6px', ...shimmer }} />
+                    </div>
+                ))}
+            </div>
+
+            <style>{`
+                @keyframes skeletonShimmer {
+                    0%   { background-position: 200% 0; }
+                    100% { background-position: -200% 0; }
+                }
+                .skeleton-mobile-wrapper {
+                    display: none;
+                }
+                @media (max-width: 768px) {
+                    .skeleton-desktop-wrapper {
+                        display: none;
+                    }
+                    .skeleton-mobile-wrapper {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 12px;
+                    }
+                }
+            `}</style>
         </>
     );
 }

@@ -555,11 +555,85 @@
     transform: translateY(-50%) rotate(90deg);
 }
 
+.modalMobileTabs {
+    display: none;
+}
+
 @media (max-width: 992px) {
     .modalContentWide {
-        width: 96%;
-        max-width: 96vw;
-        max-height: 94vh;
+        width: 100vw;
+        max-width: 100vw;
+        height: 100dvh;
+        max-height: 100dvh;
+        border-radius: 0;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    .modalMobileTabs {
+        display: flex;
+        gap: 6px;
+        padding: 4px;
+        background-color: #F1F5F9;
+        border-radius: 10px;
+        margin-bottom: 14px;
+        flex-shrink: 0;
+    }
+
+    .modalMobileTabBtn {
+        flex: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 9px 12px;
+        border: none;
+        border-radius: 8px;
+        background: transparent;
+        color: #64748B;
+        font-size: 13.5px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .modalMobileTabBtnActive {
+        background-color: #FFFFFF;
+        color: #0F172A;
+        box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+}
+
+@media (max-width: 640px) {
+    .modalContent {
+        width: 95%;
+        max-width: 95vw;
+        max-height: 92dvh;
+        padding: 18px;
         overflow-y: auto;
+    }
+
+    .modalHeader {
+        margin-bottom: 14px;
+    }
+
+    .modalBody {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .modalFooter {
+        padding-top: 12px;
+        margin-top: 12px;
+        gap: 10px;
+    }
+
+    .modalFooter button {
+        flex: 1;
+        justify-content: center;
+        min-height: 44px;
     }
 }

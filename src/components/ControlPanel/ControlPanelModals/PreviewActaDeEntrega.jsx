@@ -393,7 +393,9 @@ export default function PreviewActaDeEntrega({
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                padding: '12px 18px',
+                flexWrap: 'wrap',
+                gap: '8px',
+                padding: '10px 14px',
                 background: '#FFFFFF',
                 borderBottom: '1px solid #E2E8F0'
             }}>

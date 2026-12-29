@@ -735,3 +735,195 @@
     border: 0;
     opacity: 0;
 }
+
+/* ==========================================
+   Navegación y Responsividad Móvil (App Nativa)
+   ========================================== */
+
+.main {
+    min-width: 0;
+    overflow-y: auto;
+}
+
+.mobileTopBar {
+    display: none;
+}
+
+.mobileCloseBtn {
+    display: none;
+}
+
+.sidebarBackdrop {
+    display: none;
+}
+
+@media (max-width: 992px) {
+    .layout {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .main {
+        padding: 0 0 28px 0 !important;
+        width: 100%;
+        flex: 1;
+        background-color: #F1F5F9;
+    }
+
+    .mobileTopBar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        position: sticky;
+        top: 0;
+        z-index: 900;
+        height: 60px;
+        padding: 0 16px;
+        background-color: #FFFFFF;
+        border-bottom: 1px solid #E2E8F0;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    .mobileMenuBtn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        border: 1px solid #E2E8F0;
+        background-color: #F8FAFC;
+        color: #0F172A;
+        cursor: pointer;
+        flex-shrink: 0;
+    }
+
+    .mobileTopBarBrand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .mobileTopBarIcon {
+        background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+        color: #FFFFFF;
+        border-radius: 8px;
+        padding: 5px;
+        font-size: 20px;
+    }
+
+    .mobileTopBarTitle {
+        font-family: 'Inter', sans-serif;
+        font-weight: 700;
+        font-size: 17px;
+        color: #0F172A;
+        letter-spacing: -0.3px;
+    }
+
+    .sidebarBackdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background-color: rgba(15, 23, 42, 0.5);
+        backdrop-filter: blur(2px);
+        z-index: 940;
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 280px;
+        max-width: 82vw;
+        z-index: 950;
+        transform: translateX(-100%);
+        transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .sidebarOpen {
+        transform: translateX(0);
+    }
+
+    .mobileCloseBtn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-left: auto;
+        width: 36px;
+        height: 36px;
+        border: none;
+        border-radius: 8px;
+        background-color: #F1F5F9;
+        color: #475569;
+        cursor: pointer;
+    }
+
+    .stats,
+    .fastAccess,
+    .recentPanel,
+    .panelControlPageProduccionFilters,
+    .panelControlPageProduccionContent,
+    .panelControlPagePlanosContent,
+    .panelControlPageEtiquetasContentCartContainer,
+    .panelControlContainerMainTitle,
+    .panelControlPageEtiquetasContainerMainTitle,
+    .panelControlPageProduccionContainerMainTitle {
+        padding: 16px 16px 0 16px;
+    }
+
+    .panelControlPageProduccionContainerMainTitle {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+    }
+
+    .panelControlPageProduccionContainerMainTitle h1,
+    .panelControlContainerMainTitle h1 {
+        font-size: 24px;
+    }
+
+    .panelControlPageProduccionContainerMainTitle p,
+    .panelControlContainerMainTitle p {
+        font-size: 14px;
+    }
+
+    .statControlPanelCard,
+    .fastAccessCard,
+    .recentPanelCard,
+    .panelControlPageProduccionContentCart,
+    .panelControlPagePlanosContentCart {
+        min-width: 0;
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .panelControlPageProduccionContainerFilters {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .searchBox,
+    .filterSelect {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+@media (max-width: 640px) {
+    .panelControlPageProduccionContainerMainTitle > div:last-child {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .panelControlPageProduccionContainerMainTitle > div:last-child button {
+        width: 100%;
+        justify-content: center;
+        min-height: 44px;
+    }
+}
